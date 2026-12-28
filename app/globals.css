@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', Arial, sans-serif;
+  --font-party: 'Outfit Variable', 'Segoe UI', sans-serif;
+  --color-ink: #1b1b1f;
+  --color-soft: #55555f;
+  --color-rule: #c9c9d1;
+  --color-blue: #1f3fd1;
+  --color-navy: #142a91;
+  --color-red: #c4271d;
+  --color-sun: #ffd23f;
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink text-[17px] leading-snug; overflow-wrap: anywhere; }
+  h1, h2, h3 { text-wrap: balance; overflow-wrap: normal; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 1px; box-shadow: 0 0 0 6px var(--color-ink); }
+  input:not([type='radio'], [type='checkbox'], [type='file'], [type='hidden']), select, textarea { @apply block w-full rounded border-2 border-ink bg-white px-3 text-[17px] text-ink; min-height: 52px; }
+  textarea { @apply py-3; }
+  input::placeholder, textarea::placeholder { color: #6b6b76; }
+  label, legend { @apply font-semibold; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-13 items-center justify-center rounded border-2 border-blue bg-blue px-5 text-center font-bold text-white hover:bg-navy hover:border-navy disabled:opacity-60; }
+  .btn-line { @apply inline-flex min-h-13 items-center justify-center rounded border-2 border-blue bg-white px-3 text-center font-bold text-blue hover:bg-blue/8 disabled:opacity-60; }
+  .btn-on { @apply inline-flex min-h-13 items-center justify-center rounded border-2 border-blue bg-blue px-3 text-center font-bold text-white disabled:opacity-60; }
+  .btn-text { @apply inline-flex min-h-11 items-center font-semibold text-blue underline underline-offset-4 hover:text-navy disabled:opacity-60; }
+  .page { @apply mx-auto w-full max-w-2xl px-5; }
+}
