@@ -46,13 +46,11 @@ location / {
 }
 ```
 
-Apache (`a2enmod proxy proxy_http headers`):
+Apache on Ubuntu or Debian, with a certificate from Let's Encrypt:
 
 ```
-ProxyPreserveHost On
-RequestHeader set X-Forwarded-Proto "https"
-ProxyPass / http://127.0.0.1:3000/
-ProxyPassReverse / http://127.0.0.1:3000/
+sudo ./deploy/apache.sh your-domain
+sudo certbot --apache -d your-domain -d www.your-domain --redirect
 ```
 
 A Cloudflare Tunnel pointed at `http://localhost:3000` works with no other settings.
