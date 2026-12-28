@@ -11,7 +11,10 @@ export type User = {
   id: string; phone: string; name: string | null; birth_month: number | null; birth_day: number | null;
   sms_alerts: boolean; feed_token: string;
 };
-export type Circle = { id: string; name: string; timezone: string; invite_token: string; is_owner: boolean };
+/** name is what this person sees (their own nickname if they set one); real_name is what everyone sees. */
+export type Circle = {
+  id: string; name: string; real_name: string; nickname: string | null; art: string; size: number; timezone: string; invite_token: string; is_owner: boolean;
+};
 
 export async function startSession(userId: string) {
   const token = newToken(32);
@@ -39,7 +42,8 @@ export const currentUser = cache(async (): Promise<User | null> => {
 
 export const circlesOf = cache((userId: string) =>
   sql<Circle[]>`
-    select c.id, c.name, c.timezone, c.invite_token, m.is_owner
+    select c.id, coalesce(m.nickname, c.name) as name, c.name as real_name, m.nickname, c.art, c.timezone, c.invite_token, m.is_owner,
+      (select count(*)::int from members where circle_id = c.id) as size
     from members m join circles c on c.id = m.circle_id
     where m.user_id = ${userId} order by m.joined_at`,
 );
@@ -65,12 +69,12 @@ const isUuid = (s: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.tes
 export type Gathering = {
   id: string; circle_id: string; host_id: string; host_name: string; title: string; place: string; note: string;
   art: string; starts_at: Date; ends_at: Date; guest_token: string; revision: number; cancelled_at: Date | null;
-  everyone: boolean; timezone: string; circle_name: string; started: boolean; over: boolean;
+  everyone: boolean; timezone: string; circle_name: string; circle_art: string; started: boolean; over: boolean;
 };
 
 const gatheringColumns = () => sql`
   g.id, g.circle_id, g.host_id, h.name as host_name, g.title, g.place, g.note, g.art, g.starts_at, g.ends_at,
-  g.guest_token, g.revision, g.cancelled_at, g.everyone, c.timezone, c.name as circle_name,
+  g.guest_token, g.revision, g.cancelled_at, g.everyone, c.timezone, c.name as circle_name, c.art as circle_art,
   g.starts_at <= now() as started, g.ends_at <= now() as over`;
 
 /** A gathering, but only for someone who was invited to it. */

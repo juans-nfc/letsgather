@@ -12,7 +12,7 @@ export default async function SignalPage({ searchParams }: { searchParams: Promi
   const days = Array.from({ length: 14 }, (_, i) => addDays(today, i));
   const d = (await searchParams).d ?? '';
   return (
-    <Shell title="When are you free?" over={circle.name}>
+    <Shell title="When are you free?">
       <Form action={saveSignal} className="flex flex-col gap-5 py-6">
         <fieldset>
           <legend>What should people know?</legend>

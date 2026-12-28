@@ -9,6 +9,7 @@ import { sceneOf } from '@/components/art';
 import { Form, Tap } from '@/components/form';
 import { Refresh } from '@/components/refresh';
 import { PartyHero } from '@/components/scenes';
+import { GroupPicture } from '@/components/group';
 import { Photos } from '@/components/photos';
 import { Share } from '@/components/share';
 
@@ -55,7 +56,7 @@ export default async function GatheringPage({ params }: Props) {
         art={g.art} title={g.title}
         top={
           <div className="page relative flex justify-between font-sans">
-            <Link href={g.over ? '/memories' : '/'} className="flex min-h-12 items-center font-semibold underline underline-offset-4">{g.over ? 'Memories' : 'Back'}</Link>
+            <a href={`/go/${g.circle_id}${g.over ? '?to=/memories' : ''}`} className="flex min-h-12 items-center font-semibold underline underline-offset-4">{g.over ? 'Memories' : 'Back'}</a>
             {isHost && !g.cancelled_at && <Link href={`/g/${g.id}/edit`} className="flex min-h-12 items-center font-semibold underline underline-offset-4">Change</Link>}
           </div>
         }
@@ -64,8 +65,11 @@ export default async function GatheringPage({ params }: Props) {
       </PartyHero>
       <div className="text-white" style={{ background: sceneOf(g.art).deep }}>
         <div className="page py-4">
-          <p>Hosted by <strong>{isHost ? 'you' : g.host_name}</strong></p>
-          {g.place && <p className="mt-1">{g.place}. <a className="font-semibold underline underline-offset-4" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.place)}`}>Directions</a></p>}
+          <div className="flex items-center gap-3">
+            <GroupPicture art={g.circle_art} className="size-11 border-2 border-white" />
+            <p className="leading-tight"><strong>{g.circle_name}</strong><br />Hosted by {isHost ? 'you' : g.host_name}</p>
+          </div>
+          {g.place && <p className="mt-3">{g.place}. <a className="font-semibold underline underline-offset-4" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.place)}`}>Directions</a></p>}
           {g.note && <p className="mt-1 whitespace-pre-line">{g.note}</p>}
         </div>
       </div>

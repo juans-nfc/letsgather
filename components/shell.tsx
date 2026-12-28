@@ -1,22 +1,24 @@
 import Link from 'next/link';
+import { requireMember } from '@/lib/auth';
+import { GroupSwitcher } from './group';
 import { Street, skyOf } from './scenes';
 import type { TimeOfDay } from './pictures';
 
 const tabs = [['/', 'Week'], ['/memories', 'Memories'], ['/people', 'People']] as const;
 
 /** Blue header, and the three tabs: along the bottom on a phone, in the header on a computer. */
-export function Shell({ title, over, tab, action, tall, wide, time = 'day', children }: {
-  title: string; tall?: boolean; wide?: boolean; time?: TimeOfDay; over?: string; tab?: (typeof tabs)[number][0]; action?: React.ReactNode; children: React.ReactNode;
+export async function Shell({ title, over, tab, tall, wide, time = 'day', children }: {
+  title: string; tall?: boolean; wide?: boolean; time?: TimeOfDay; over?: string; tab?: (typeof tabs)[number][0]; children: React.ReactNode;
 }) {
+  const { circle, circles } = await requireMember();
   return (
     <div className="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] sm:pb-10">
       <header className="pt-[env(safe-area-inset-top)] text-white" style={{ background: skyOf(time) }}>
         <div className={`page ${wide ? 'sm:max-w-4xl' : ''} flex flex-wrap items-end justify-between gap-x-6 pt-5 pb-4`}>
           <div>
-            {over && <p className="text-[15px] font-medium">{over}</p>}
-            <h1 className="text-[34px] leading-[1.05] font-extrabold">{title}</h1>
+            {over ? <p className="text-[15px] font-medium">{over}</p> : <GroupSwitcher circle={circle} circles={circles} />}
+            <h1 className="mt-3 text-[34px] leading-[1.05] font-extrabold">{title}</h1>
           </div>
-          {action}
           <nav aria-label="Main" className="hidden gap-6 sm:flex">
             {tabs.map(([href, label]) => (
               <Link key={href} href={href} aria-current={tab === href ? 'page' : undefined}

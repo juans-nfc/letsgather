@@ -18,7 +18,7 @@ export default async function New({ searchParams }: { searchParams: Promise<Reco
   const people = await peopleIn(circle.id, user.id);
   const picked = (q.with ?? '').split(',').filter((id) => people.some((p) => p.id === id));
   return (
-    <Shell title="Plan a gathering" over={circle.name}>
+    <Shell title="Plan a gathering">
       <Form action={createGathering} className="flex flex-col gap-5 py-6">
         <GatheringFields min={today} v={{ title: q.title ?? '', day: q.day ?? '', start: time(q.start, '18:00'), end: time(q.end, '21:00'), place: '', note: '', art: Object.hasOwn(ART, q.art ?? '') ? q.art! : 'bonfire' }} />
         <Audience circle={circle.name} people={people} picked={picked.length ? picked : null} />

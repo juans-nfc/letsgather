@@ -1,11 +1,12 @@
-import { createCircle, leaveCircle, removeMember, renameCircle, resetInvite, saveProfile, signOut } from '../actions';
+import { leaveCircle, removeMember, saveGroup, saveNickname, resetInvite, saveProfile, signOut } from '../actions';
 import { requireMember } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { APP_URL } from '@/lib/env';
 import { canText } from '@/lib/sms';
 import { Alerts } from '@/components/alerts';
-import { ProfileFields } from '@/components/fields';
-import { Form, Tap, ZoneField } from '@/components/form';
+import { ArtPicker, ProfileFields } from '@/components/fields';
+import { Form, Tap } from '@/components/form';
+import { GroupPicture } from '@/components/group';
 import { Share } from '@/components/share';
 import { Dot, Shell } from '@/components/shell';
 
@@ -19,7 +20,7 @@ export default async function People() {
     where m.circle_id = ${circle.id} order by u.name`;
   const feed = `${APP_URL}/feed/${user.feed_token}.ics`;
   return (
-    <Shell title="People" over={circle.name} tab="/people">
+    <Shell title="People" tab="/people">
       <section className="border-b-2 border-ink py-5">
         <ul className="mb-4">
           {members.map((m) => (
@@ -35,10 +36,37 @@ export default async function People() {
             </li>
           ))}
         </ul>
-        <Share url={`${APP_URL}/join/${circle.invite_token}`} text={`Join ${circle.name} on Let’s Gather, so we can see who’s around.`}>Invite someone to {circle.name}</Share>
+        <Share url={`${APP_URL}/join/${circle.invite_token}`} text={`Join ${circle.real_name} on Let’s Gather, so we can see who’s free.`}>Invite someone to {circle.name}</Share>
         {circle.is_owner && (
           <form action={resetInvite}><Tap className="btn-text mt-1" confirm="Make a new link? The old one stops working.">Replace the invite link</Tap></form>
         )}
+      </section>
+
+      <section id="group" className="scroll-mt-4 border-b border-rule py-5">
+        <div className="mb-4 flex items-center gap-4">
+          <GroupPicture art={circle.art} className="size-20" />
+          <div>
+            <h2 className="text-[20px] leading-tight font-bold">{circle.real_name}</h2>
+            <p>{circle.nickname ? `You call it ${circle.nickname}` : circle.is_owner ? 'You run this group' : `${members.find((m) => m.is_owner)?.name ?? 'Someone'} runs this group`}</p>
+          </div>
+        </div>
+        {circle.is_owner && (
+          <details>
+            <summary className="btn-text">Change the name or picture</summary>
+            <Form action={saveGroup} done="Saved for everyone." className="mt-2 mb-5 flex flex-col gap-4">
+              <div><label htmlFor="group-name">Group name</label><p className="text-[16px] text-soft">Everyone in the group sees this.</p><input id="group-name" name="circle" defaultValue={circle.real_name} maxLength={40} required className="mt-1.5" /></div>
+              <ArtPicker legend="Group picture" value={circle.art} />
+              <button className="btn">Save for everyone</button>
+            </Form>
+          </details>
+        )}
+        <details>
+          <summary className="btn-text">{circle.nickname ? 'Change your nickname for it' : 'Give it a nickname only you see'}</summary>
+          <Form action={saveNickname} done="Saved." className="mt-2 mb-4 flex flex-col gap-3">
+            <div><label htmlFor="nickname">Your nickname for {circle.real_name}</label><p className="text-[16px] text-soft">Leave it empty to use the real name.</p><input id="nickname" name="nickname" defaultValue={circle.nickname ?? ''} maxLength={40} className="mt-1.5" /></div>
+            <button className="btn">Save</button>
+          </Form>
+        </details>
       </section>
 
       <section className="border-b border-rule py-5">
@@ -69,23 +97,6 @@ export default async function People() {
       </section>
 
       <section className="py-5">
-        {circle.is_owner && (
-          <details>
-            <summary className="btn-text">Rename this circle</summary>
-            <Form action={renameCircle} done="Saved." className="mt-2 mb-4 flex flex-col gap-3">
-              <div><label htmlFor="rename">Circle name</label><input id="rename" name="circle" defaultValue={circle.name} maxLength={40} required className="mt-1.5" /></div>
-              <button className="btn">Save</button>
-            </Form>
-          </details>
-        )}
-        <details>
-          <summary className="btn-text">Start another circle</summary>
-          <Form action={createCircle} className="mt-2 mb-4 flex flex-col gap-3">
-            <div><label htmlFor="circle">Circle name</label><input id="circle" name="circle" placeholder="Close friends" maxLength={40} required className="mt-1.5" /></div>
-            <ZoneField />
-            <button className="btn">Create</button>
-          </Form>
-        </details>
         <form action={signOut}><Tap className="btn-text">Sign out</Tap></form>
         <form action={leaveCircle}><Tap className="btn-text text-red!" confirm={`Leave ${circle.name}? You’ll need a new invite to come back.`}>Leave {circle.name}</Tap></form>
       </section>

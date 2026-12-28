@@ -13,7 +13,7 @@ export default async function Memories() {
   const list = await past(circle.id, user.id);
   const months = Map.groupBy(list, (g) => monthYear(g.starts_at, circle.timezone));
   return (
-    <Shell title="Memories" over={circle.name} tab="/memories">
+    <Shell title="Memories" tab="/memories">
       {!list.length && (
         <div className="py-8">
           <Picture name="photos" className="mb-5 w-56 rounded-2xl bg-sun p-5" />

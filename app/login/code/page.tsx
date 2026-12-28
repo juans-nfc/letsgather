@@ -20,7 +20,7 @@ export default async function Code() {
         <button className="btn">Sign in</button>
       </Form>
       <p className="mt-6 text-[16px] text-soft">
-        Nothing came? New numbers need an invite link from someone in the circle first. If you have one, open it again.
+        Nothing came? New numbers need an invite link from someone in the group first. If you have one, open it again.
       </p>
       <Link href="/login" className="btn-text mt-1">Use a different number</Link>
     </Plain>

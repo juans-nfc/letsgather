@@ -55,6 +55,25 @@ export function Audience({ circle, people, picked }: { circle: string; people: P
   );
 }
 
+export function ArtPicker({ legend, value }: { legend: string; value: string }) {
+  return (
+    <fieldset>
+      <legend>{legend}</legend>
+      <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-4">
+        {Object.entries(ART).map(([key, s]) => (
+          <label key={key} className="relative block cursor-pointer text-center text-[15px]">
+            <input type="radio" name="art" value={key} defaultChecked={value === key} className="peer sr-only" />
+            <span className="block rounded border-4 border-transparent peer-checked:border-ink peer-focus-visible:outline-3 peer-focus-visible:outline-blue" style={{ background: s.sky }}>
+              <svg viewBox="50 0 290 250" aria-hidden="true" className="block w-full" dangerouslySetInnerHTML={{ __html: s.svg }} />
+            </span>
+            <span className="mt-1 block font-medium">{s.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export type GatheringValues = { title: string; day: string; start: string; end: string; place: string; note: string; art: string };
 
 export function GatheringFields({ v, min }: { v: GatheringValues; min?: string }) {
@@ -86,20 +105,7 @@ export function GatheringFields({ v, min }: { v: GatheringValues; min?: string }
         <label htmlFor="note">Note to guests (optional)</label>
         <textarea id="note" name="note" defaultValue={v.note} rows={3} maxLength={500} placeholder="Come hungry. Kids welcome." className="mt-1.5" />
       </div>
-      <fieldset>
-        <legend>Invitation picture</legend>
-        <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-4">
-          {Object.entries(ART).map(([key, s]) => (
-            <label key={key} className="relative block cursor-pointer text-center text-[15px]">
-              <input type="radio" name="art" value={key} defaultChecked={v.art === key} className="peer sr-only" />
-              <span className="block rounded border-4 border-transparent peer-checked:border-ink peer-focus-visible:outline-3 peer-focus-visible:outline-blue" style={{ background: s.sky }}>
-                <svg viewBox="50 0 290 250" aria-hidden="true" className="block w-full" dangerouslySetInnerHTML={{ __html: s.svg }} />
-              </span>
-              <span className="mt-1 block font-medium">{s.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <ArtPicker legend="Invitation picture" value={v.art} />
     </>
   );
 }

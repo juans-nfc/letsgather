@@ -16,13 +16,13 @@ export default async function Welcome() {
   const join = (await cookies()).get('lg_join')?.value;
   const [invited] = join ? await sql`select name from circles where invite_token = ${join}` : [];
   return (
-    <Plain title={invited ? `Join ${invited.name}` : 'Start your circle'}>
+    <Plain title={invited ? `Join ${invited.name}` : 'Start your group'}>
       <Form action={finishWelcome} className="flex flex-col gap-5">
         <ProfileFields name={user.name} month={user.birth_month} day={user.birth_day} />
         {!invited && !circles.length && (
           <div>
-            <label htmlFor="circle">Name your circle</label>
-            <p className="font-normal text-soft">What you call the group, like Family or Close friends. You can change it later.</p>
+            <label htmlFor="circle">Name your group</label>
+            <p className="font-normal text-soft">Like Family or Close friends. You can change it later, and start more groups.</p>
             <input id="circle" name="circle" placeholder="Family" maxLength={40} required className="mt-1.5" />
           </div>
         )}

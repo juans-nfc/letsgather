@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { askAround, switchCircle, tapSignal, tapTaker } from './actions';
+import { askAround, tapSignal, tapTaker } from './actions';
 import { requireMember } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { APP_URL } from '@/lib/env';
@@ -51,7 +51,7 @@ function TileBody({ pic, title, text }: { pic: React.ComponentProps<typeof Pictu
 }
 
 export default async function Week({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const { user, circle, circles } = await requireMember();
+  const { user, circle } = await requireMember();
   const tz = circle.timezone;
   const today = dayOf(new Date(), tz);
   const asked = (await searchParams).d ?? '';
@@ -102,21 +102,7 @@ export default async function Week({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <Shell
-      title={headline} over={`Let’s Gather, ${circle.name}`} tab="/" time={time} tall wide
-      action={circles.length > 1 && (
-        <details className="relative">
-          <summary className="flex min-h-11 list-none items-center font-semibold underline underline-offset-4">Switch circle</summary>
-          <ul className="absolute left-0 z-10 min-w-48 border-2 border-ink bg-white text-ink">
-            {circles.map((c) => (
-              <li key={c.id}>
-                <form action={switchCircle.bind(null, c.id)}>
-                  <Tap className={`min-h-12 w-full px-4 text-left hover:bg-sun ${c.id === circle.id ? 'font-extrabold' : ''}`}>{c.name}</Tap>
-                </form>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      title={headline} tab="/" time={time} tall wide
     >
       <Refresh />
 
@@ -135,7 +121,7 @@ export default async function Week({ searchParams }: { searchParams: Promise<Rec
         <section className="mt-5 rounded-2xl bg-sun p-4">
           <h2 className="text-[24px] leading-tight font-extrabold">First, bring in your people</h2>
           <p className="mt-1 mb-3">You’re the only one in {circle.name} so far. Text this link to family or friends, and they’ll show up on your calendar.</p>
-          <Share url={`${APP_URL}/join/${circle.invite_token}`} text={`Join ${circle.name} on Let’s Gather, so we can see who’s free and get together.`}>Text them the link</Share>
+          <Share url={`${APP_URL}/join/${circle.invite_token}`} text={`Join ${circle.real_name} on Let’s Gather, so we can see who’s free and get together.`}>Text them the link</Share>
         </section>
       )}
 

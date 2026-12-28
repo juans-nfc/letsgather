@@ -26,6 +26,9 @@ const isAnswer = (s: string) => s === 'in' || s === 'maybe' || s === 'no';
 /** Send alerts after the page has answered, so nobody waits on them. */
 const tell = (ids: string[], alert: Alert) => after(() => notify(ids, alert).catch((e) => console.error('[notify]', e)));
 
+/** A link that opens the app on the right group first. */
+const goTo = (circleId: string, page: string) => `/go/${circleId}?to=${encodeURIComponent(page)}`;
+
 const others = async (circleId: string, userId: string) =>
   (await sql`select user_id from members where circle_id = ${circleId} and user_id <> ${userId}`).map((r) => r.user_id as string);
 
@@ -111,7 +114,7 @@ async function redeemInvite(userId: string) {
   if (added.length) {
     const [u] = await sql`select name from users where id = ${userId}`;
     const ids = await others(circle.id, userId);
-    tell(ids, { title: `${u.name} joined ${circle.name}`, body: 'Say hi next time you gather.', url: '/people' });
+    tell(ids, { title: `${u.name} joined ${circle.name}`, body: 'Say hi next time you gather.', url: goTo(circle.id, '/people') });
   }
   return true;
 }
@@ -153,7 +156,7 @@ export async function finishWelcome(_: State, fd: FormData): Promise<State> {
   const invited = Boolean((await cookies()).get('lg_join')?.value);
   const circleName = text(fd, 'circle', 40);
   const hasCircle = (await circlesOf(user.id)).length > 0;
-  if (!invited && !hasCircle && !circleName) return { error: 'Give your circle a name, like Family.' };
+  if (!invited && !hasCircle && !circleName) return { error: 'Give your group a name, like Family.' };
   await sql`update users set name = ${p.name!}, birth_month = ${p.month!}, birth_day = ${p.day!} where id = ${user.id}`;
   const joined = await redeemInvite(user.id);
   if (!joined && !hasCircle) {
@@ -163,10 +166,15 @@ export async function finishWelcome(_: State, fd: FormData): Promise<State> {
   redirect('/');
 }
 
-async function makeCircle(userId: string, name: string, zone: string) {
+const readArt = (fd: FormData) => {
+  const art = text(fd, 'art', 20);
+  return Object.hasOwn(ART, art) ? art : 'bonfire';
+};
+
+async function makeCircle(userId: string, name: string, zone: string, art = 'bonfire') {
   const timezone = zone && validZone(zone) ? zone : 'America/Los_Angeles';
   const id = await sql.begin(async (tx) => {
-    const [c] = await tx`insert into circles (name, timezone, invite_token) values (${name}, ${timezone}, ${newToken(12)}) returning id`;
+    const [c] = await tx`insert into circles (name, timezone, invite_token, art) values (${name}, ${timezone}, ${newToken(12)}, ${art}) returning id`;
     await tx`insert into members (circle_id, user_id, is_owner) values (${c.id}, ${userId}, true)`;
     return c.id as string;
   });
@@ -176,17 +184,26 @@ async function makeCircle(userId: string, name: string, zone: string) {
 export async function createCircle(_: State, fd: FormData): Promise<State> {
   const { user } = await requireMember();
   const name = text(fd, 'circle', 40);
-  if (!name) return { error: 'Give the circle a name.' };
-  await makeCircle(user.id, name, text(fd, 'timezone', 60));
-  redirect('/people');
+  if (!name) return { error: 'Give the group a name.' };
+  await makeCircle(user.id, name, text(fd, 'timezone', 60), readArt(fd));
+  redirect('/');
 }
 
-export async function renameCircle(_: State, fd: FormData): Promise<State> {
+/** Name and picture, for everyone in the group. */
+export async function saveGroup(_: State, fd: FormData): Promise<State> {
   const { circle } = await requireMember();
   const name = text(fd, 'circle', 40);
-  if (!circle.is_owner) return { error: 'Only the person who runs the circle can rename it.' };
-  if (!name) return { error: 'Give the circle a name.' };
-  await sql`update circles set name = ${name} where id = ${circle.id}`;
+  if (!circle.is_owner) return { error: 'Only the person who runs the group can change this.' };
+  if (!name) return { error: 'Give the group a name.' };
+  await sql`update circles set name = ${name}, art = ${readArt(fd)} where id = ${circle.id}`;
+  revalidatePath('/', 'layout');
+  return { ok: Date.now() };
+}
+
+/** What this person calls the group. Nobody else sees it. */
+export async function saveNickname(_: State, fd: FormData): Promise<State> {
+  const { user, circle } = await requireMember();
+  await sql`update members set nickname = ${text(fd, 'nickname', 40) || null} where circle_id = ${circle.id} and user_id = ${user.id}`;
   revalidatePath('/', 'layout');
   return { ok: Date.now() };
 }
@@ -261,8 +278,8 @@ async function postSignal(day: string, kind: string, from: string | null, until:
     const when = day === today ? 'today' : `on ${weekday(day, 'long')}`;
     tell(ids, {
       title: kind === 'host' ? `${user.name} can host ${when}` : `${user.name} is free ${when}`,
-      body: [from && `From ${clockLabel(from)}`, until && `Until ${clockLabel(until)}`].filter(Boolean).join('. ') || circle.name,
-      url: `/?d=${day}`,
+      body: [from && `From ${clockLabel(from)}`, until && `Until ${clockLabel(until)}`].filter(Boolean).join('. ') || circle.real_name,
+      url: goTo(circle.id, `/?d=${day}`),
     });
   }
   return true;
@@ -304,7 +321,7 @@ export async function askAround(day: string) {
     // No need to bother people who already said.
     const ids = await sql`select m.user_id from members m where m.circle_id = ${circle.id} and m.user_id <> ${user.id}
       and not exists (select 1 from signals s where s.circle_id = m.circle_id and s.user_id = m.user_id and s.day = ${day} and s.expires_at > now())`;
-    tell(ids.map((r) => r.user_id as string), { title: `${user.name} asks: who’s free ${day === today ? 'today' : `on ${weekday(day, 'long')}`}?`, body: 'Tap to answer.', url: '/' });
+    tell(ids.map((r) => r.user_id as string), { title: `${user.name} asks: who’s free ${day === today ? 'today' : `on ${weekday(day, 'long')}`}?`, body: `${circle.real_name}. Tap to answer.`, url: goTo(circle.id, '/') });
   }
   revalidatePath('/');
 }
@@ -323,7 +340,7 @@ export async function tapTaker(hostId: string, day: string) {
       const today = dayOf(new Date(), circle.timezone);
       tell([hostId], {
         title: `${user.name} would come ${day === today ? 'today' : `on ${weekday(day, 'long')}`}`,
-        body: 'Tap to plan it.', url: `/new?day=${day}&with=${user.id}`,
+        body: 'Tap to plan it.', url: goTo(circle.id, `/new?day=${day}&with=${user.id}`),
       });
     }
   }
@@ -346,7 +363,6 @@ async function readGathering(fd: FormData, timezone: string) {
   const day = text(fd, 'day', 10);
   const start = text(fd, 'start', 5);
   const end = text(fd, 'end', 5);
-  const art = text(fd, 'art', 20);
   if (!title) return { error: 'Give it a name, like Sunday dinner.' };
   if (!isDay(day) || !isTime(start) || !isTime(end)) return { error: 'Pick the day, and when it starts and ends.' };
   // An end time at or before the start means it runs past midnight.
@@ -358,7 +374,7 @@ async function readGathering(fd: FormData, timezone: string) {
   return {
     value: {
       title, place: text(fd, 'place', 160), note: text(fd, 'note', 500),
-      art: Object.hasOwn(ART, art) ? art : 'bonfire', starts_at: t.starts_at, ends_at: t.ends_at,
+      art: readArt(fd), starts_at: t.starts_at, ends_at: t.ends_at,
     },
   };
 }
