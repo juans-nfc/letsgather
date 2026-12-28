@@ -15,6 +15,12 @@ export const upcoming = (circleId: string, userId: string) => sql<Listed[]>`
   ${listed(userId)} from gatherings g join users h on h.id = g.host_id
   where g.circle_id = ${circleId} and can_see(g, ${userId}) and g.ends_at > now() order by g.starts_at`;
 
+/** Everything that starts between two days, as the circle's own clock sees them. */
+export const inRange = (circleId: string, userId: string, from: string, to: string, tz: string) => sql<Listed[]>`
+  ${listed(userId)} from gatherings g join users h on h.id = g.host_id
+  where g.circle_id = ${circleId} and can_see(g, ${userId})
+    and (g.starts_at at time zone ${tz})::date between ${from} and ${to} order by g.starts_at`;
+
 export const past = (circleId: string, userId: string) => sql<(Listed & { photos: number; cover: string[] })[]>`
   ${listed(userId)},
     (select count(*)::int from photos where gathering_id = g.id) as photos,

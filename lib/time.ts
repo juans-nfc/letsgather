@@ -22,6 +22,8 @@ export const addDays = (day: string, n: number) =>
 export const weekday = (day: string, style: 'short' | 'long' = 'short') =>
   fmt(new Date(`${day}T00:00:00Z`), 'UTC', { weekday: style });
 
+export const fullDay = (day: string) => fmt(new Date(`${day}T00:00:00Z`), 'UTC', { month: 'long', day: 'numeric' });
+
 /** '17:00:00' becomes '5' or '5:30' with AM/PM. */
 export const clockLabel = (t: string) => {
   const [h, m] = t.split(':').map(Number);

@@ -3,6 +3,7 @@ import { requireMember } from '@/lib/auth';
 import { past } from '@/lib/queries';
 import { monthYear, shortDate } from '@/lib/time';
 import { sceneOf } from '@/components/art';
+import { Picture } from '@/components/scenes';
 import { Shell } from '@/components/shell';
 
 export const metadata = { title: 'Memories' };
@@ -15,6 +16,7 @@ export default async function Memories() {
     <Shell title="Memories" over={circle.name} tab="/memories">
       {!list.length && (
         <div className="py-8">
+          <Picture name="photos" className="mb-5 w-56 rounded-2xl bg-sun p-5" />
           <h2 className="text-[22px] font-extrabold">Nothing here yet</h2>
           <p className="mt-1 mb-5">After a gathering ends it moves here, with everyone’s photos in one place.</p>
           <Link href="/new" className="btn w-full">Plan the first one</Link>

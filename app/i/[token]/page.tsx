@@ -5,9 +5,10 @@ import { currentUser, gatheringByLink, guestRsvp } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { itemsOf, photosOf } from '@/lib/queries';
 import { longDate, timeOf } from '@/lib/time';
-import { garland, sceneOf } from '@/components/art';
+import { sceneOf } from '@/components/art';
 import { Tap } from '@/components/form';
 import { GuestAnswer } from '@/components/guest-answer';
+import { PartyHero } from '@/components/scenes';
 import { Photos } from '@/components/photos';
 
 type Props = { params: Promise<{ token: string }>; searchParams: Promise<Record<string, string | undefined>> };
@@ -46,20 +47,7 @@ export default async function Invitation({ params, searchParams }: Props) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-white font-party" style={{ '--sky': s.sky, '--deep': s.deep, color: s.deep } as React.CSSProperties}>
-      <header className="relative overflow-hidden text-center text-white" style={{ background: s.sky }}>
-        <svg aria-hidden="true" className="absolute inset-x-0 top-0 h-[110px] w-full">
-          <defs><pattern id="garland" width="390" height="110" patternUnits="userSpaceOnUse" dangerouslySetInnerHTML={{ __html: garland }} /></defs>
-          <rect width="100%" height="110" fill="url(#garland)" />
-        </svg>
-        <div className="relative mx-auto max-w-xl px-5 pt-[122px]">
-          <h1 className="text-[clamp(40px,12.500vw,64px)] leading-[0.98] font-extrabold">{g.title}</h1>
-          <p className="mt-3 text-[20px] leading-snug font-bold">{longDate(g.starts_at, tz)}<br />{timeOf(g.starts_at, tz)} until {timeOf(g.ends_at, tz)}</p>
-        </div>
-        <div className="relative mt-3">
-          <div className="absolute inset-x-[-10%] bottom-0 h-[74px] rounded-t-[50%]" style={{ background: s.ground }} />
-          <svg viewBox="0 0 390 250" aria-hidden="true" className="relative mx-auto block h-[250px] w-full max-w-[390px]" dangerouslySetInnerHTML={{ __html: s.svg }} />
-        </div>
-      </header>
+      <PartyHero art={g.art} title={g.title}>{longDate(g.starts_at, tz)}<br />{timeOf(g.starts_at, tz)} until {timeOf(g.ends_at, tz)}</PartyHero>
 
       <section className="text-white" style={{ background: s.deep }}>
         <div className="mx-auto max-w-xl px-5 py-6">

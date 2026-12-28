@@ -56,12 +56,34 @@ ${burst(118, 84, 66, '#ffc93c')}${burst(272, 72, 58, '#ff5d8f')}${burst(200, 150
 <path d="M40 236v-34h26v-16l22-18 22 18v50zM128 236v-24h34v24zM176 236v-44l28-22 28 22v44zM248 236v-28h30v28zM292 236v-50l20-16 20 16v50z" fill="#140630"/>
 <g fill="#ffc93c"><path d="M80 196h16v14H80zM196 200h16v15h-16zM305 194h14v14h-14zM140 220h9v8h-9zM258 216h9v9h-9z"/></g>`;
 
+const popcorn = `
+<ellipse cx="195" cy="234" rx="96" ry="13" fill="#000" opacity=".28"/>
+<path d="M126 92h138l-16 140H142z" fill="#fff"/><path d="M126 92h27l7 140h-18zM181 92h28l-3 140h-22zM237 92h27l-16 140h-17z" fill="#e3342f"/><path d="M226 92h38l-16 140h-26z" fill="#000" opacity=".12"/>
+<g fill="#ffe9a8"><circle cx="140" cy="84" r="17"/><circle cx="168" cy="70" r="20"/><circle cx="200" cy="58" r="22"/><circle cx="230" cy="72" r="19"/><circle cx="252" cy="86" r="15"/><circle cx="196" cy="86" r="22"/></g>
+<g fill="#ffcf4d"><circle cx="146" cy="88" r="7"/><circle cx="176" cy="74" r="8"/><circle cx="208" cy="64" r="8"/><circle cx="236" cy="80" r="7"/><circle cx="194" cy="92" r="8"/></g><circle cx="118" cy="40" r="9" fill="#ffe9a8"/><circle cx="272" cy="34" r="10" fill="#ffe9a8"/>`;
+
+const cards = `
+<ellipse cx="195" cy="232" rx="130" ry="13" fill="#000" opacity=".26"/>
+<g transform="rotate(-14 150 130)"><rect x="100" y="52" width="92" height="136" rx="10" fill="#fff"/><path d="M146 86c12-18 34 0 20 18l-20 24-20-24c-14-18 8-36 20-18z" fill="#e3342f"/></g>
+<g transform="rotate(9 230 120)"><rect x="180" y="40" width="92" height="136" rx="10" fill="#ffd23f"/><circle cx="226" cy="108" r="28" fill="#ff8a1f"/><path d="M226 66v-10M226 160v-10M184 108h-6M274 108h-6M198 80l-6-6M260 142l-6-6M254 80l6-6M192 142l6-6" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M128 176l44-14 44 14v44l-44 14-44-14z" fill="#fff"/><path d="M172 190l44-14v44l-44 14z" fill="#cfd6ea"/><path d="M128 176l44-14 44 14-44 14z" fill="#eef1fa"/><g fill="#1b1b1f"><circle cx="150" cy="208" r="6"/><circle cx="184" cy="216" r="4.500"/><circle cx="204" cy="196" r="4.500"/><ellipse cx="172" cy="176" rx="7" ry="4"/></g>`;
+
+const coffee = `
+<ellipse cx="195" cy="226" rx="140" ry="15" fill="#000" opacity=".22"/><ellipse cx="195" cy="216" rx="130" ry="15" fill="#fff"/>
+<path d="M142 78c-14-15 12-21 0-40M172 74c-14-15 12-21 0-40" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M96 122a26 26 0 0 0 0 56" stroke="#1f3fd1" stroke-width="13" fill="none"/><path d="M94 98h122v76q0 38-38 38h-46q-38 0-38-38z" fill="#2f56e0"/><path d="M188 98h28v76q0 38-38 38h-10q20-14 20-44z" fill="#1c3aa8"/><ellipse cx="155" cy="98" rx="61" ry="12" fill="#5a2c14"/>
+<path d="M94 140l20 12 20-12 21 12 21-12 20 12 20-12" stroke="#ffd23f" stroke-width="6" fill="none"/>
+<path d="M214 206q0-46 48-46t48 46z" fill="#ff8fb0"/><path d="M286 164q24 8 24 42h-24q8-22 0-42z" fill="#ea6d93"/><path d="M230 174l-4 30M248 163l-3 42M268 161l2 44M288 168l6 36" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+
 export const ART: Record<string, Scene> = {
-  bonfire: { label: 'Bonfire', sky: '#de2a64', ground: '#a81648', deep: '#4a1230', svg: flame },
+  bonfire: { label: 'Bonfire', sky: '#d8265f', ground: '#a81648', deep: '#4a1230', svg: flame },
   birthday: { label: 'Birthday', sky: '#0b7f86', ground: '#07616a', deep: '#06363c', svg: cake },
   cookout: { label: 'Cookout', sky: '#d1450d', ground: '#a03006', deep: '#431604', svg: grill },
   dinner: { label: 'Dinner', sky: '#2b54c9', ground: '#1c3a99', deep: '#101f57', svg: pot },
   fireworks: { label: 'Celebration', sky: '#5a2ca0', ground: '#3d1c73', deep: '#220e45', svg: fireworks },
+  games: { label: 'Games', sky: '#0f7a4c', ground: '#0a5a38', deep: '#063221', svg: cards },
+  movie: { label: 'Movie', sky: '#25306f', ground: '#18204f', deep: '#0d1233', svg: popcorn },
+  coffee: { label: 'Coffee', sky: '#b8472a', ground: '#8f311b', deep: '#421409', svg: coffee },
 };
 export const sceneOf = (art: string) => ART[art] ?? ART.bonfire;
 

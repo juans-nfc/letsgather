@@ -1,6 +1,7 @@
 import { acceptInvite } from '../../actions';
 import { sql } from '@/lib/db';
 import { Tap } from '@/components/form';
+import { HowItWorks } from '@/components/scenes';
 import { Plain } from '@/components/shell';
 
 type Props = { params: Promise<{ token: string }> };
@@ -27,11 +28,13 @@ export default async function Join({ params }: Props) {
   return (
     <Plain title={`You’re invited to ${c.name}`}>
       <p className="mb-6">
-        {c.owner} uses Let’s Gather so the group can see who’s around, plan get-togethers and keep the photos. Only people in the circle can see it.
+        {c.owner} uses Let’s Gather to get the group together. Only people in the circle can see it.
       </p>
       <form action={acceptInvite.bind(null, token)}>
         <Tap className="btn w-full">Join {c.name}</Tap>
       </form>
+      <h2 className="mt-9 mb-3 text-[24px] font-extrabold">How it works</h2>
+      <HowItWorks />
     </Plain>
   );
 }

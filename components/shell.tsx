@@ -1,15 +1,17 @@
 import Link from 'next/link';
+import { Street, skyOf } from './scenes';
+import type { TimeOfDay } from './pictures';
 
 const tabs = [['/', 'Week'], ['/memories', 'Memories'], ['/people', 'People']] as const;
 
 /** Blue header, and the three tabs: along the bottom on a phone, in the header on a computer. */
-export function Shell({ title, over, tab, action, children }: {
-  title: string; over?: string; tab?: (typeof tabs)[number][0]; action?: React.ReactNode; children: React.ReactNode;
+export function Shell({ title, over, tab, action, tall, wide, time = 'day', children }: {
+  title: string; tall?: boolean; wide?: boolean; time?: TimeOfDay; over?: string; tab?: (typeof tabs)[number][0]; action?: React.ReactNode; children: React.ReactNode;
 }) {
   return (
     <div className="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] sm:pb-10">
-      <header className="bg-blue pt-[env(safe-area-inset-top)] text-white">
-        <div className="page flex flex-wrap items-end justify-between gap-x-6 pt-5 pb-4">
+      <header className="pt-[env(safe-area-inset-top)] text-white" style={{ background: skyOf(time) }}>
+        <div className={`page ${wide ? 'sm:max-w-4xl' : ''} flex flex-wrap items-end justify-between gap-x-6 pt-5 pb-4`}>
           <div>
             {over && <p className="text-[15px] font-medium">{over}</p>}
             <h1 className="text-[34px] leading-[1.05] font-extrabold">{title}</h1>
@@ -22,8 +24,9 @@ export function Shell({ title, over, tab, action, children }: {
             ))}
           </nav>
         </div>
+        <Street time={time} className={tall ? 'h-[170px] sm:h-[210px]' : 'h-[110px]'} />
       </header>
-      <main className="page flex-1">{children}</main>
+      <main className={`page flex-1 ${wide ? 'sm:max-w-4xl' : ''}`}>{children}</main>
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 grid grid-cols-3 border-t border-rule bg-white pb-[env(safe-area-inset-bottom)] text-center text-[16px] sm:hidden">
         {tabs.map(([href, label]) => (
           <Link key={href} href={href} aria-current={tab === href ? 'page' : undefined}
@@ -38,11 +41,12 @@ export function Shell({ title, over, tab, action, children }: {
 export function Plain({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="min-h-dvh">
-      <header className="bg-blue pt-[env(safe-area-inset-top)] text-white">
-        <div className="mx-auto w-full max-w-md px-5 pt-10 pb-7">
+      <header className="text-white pt-[env(safe-area-inset-top)]" style={{ background: skyOf('evening') }}>
+        <div className="mx-auto w-full max-w-md px-5 pt-9 pb-2">
           <p className="font-semibold">Let’s Gather</p>
           <h1 className="mt-2 text-[38px] leading-[1.02] font-extrabold">{title}</h1>
         </div>
+        <Street time="evening" />
       </header>
       <main className="mx-auto w-full max-w-md px-5 py-7">{children}</main>
     </div>
@@ -50,10 +54,11 @@ export function Plain({ title, children }: { title: string; children: React.Reac
 }
 
 const colors = ['#1f3fd1', '#b3261e', '#0b6e4f', '#8a3a00', '#6b2fa0', '#0b6b80'];
-export function Dot({ id, name }: { id: string; name: string }) {
+/** Round for someone who's free, square for someone who can host. */
+export function Dot({ id, name, small, home }: { id: string; name: string; small?: boolean; home?: boolean }) {
   const n = [...id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
   return (
-    <span aria-hidden="true" style={{ background: colors[n % colors.length] }} className="grid size-9 flex-none place-items-center rounded-full text-[15px] font-bold text-white">
+    <span aria-hidden="true" style={{ background: colors[n % colors.length] }} className={`grid flex-none place-items-center font-bold text-white ${small ? 'size-6 text-[13px]' : 'size-10 text-[17px]'} ${home ? 'rounded-md' : 'rounded-full'}`}>
       {[...name][0]?.toUpperCase()}
     </span>
   );

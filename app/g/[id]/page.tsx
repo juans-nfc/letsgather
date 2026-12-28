@@ -4,8 +4,11 @@ import { requireGathering } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { APP_URL } from '@/lib/env';
 import { invitedTo, itemsOf, photosOf, rsvpsOf, type Rsvp } from '@/lib/queries';
-import { dayOf, longDate, shortDate, timeOf } from '@/lib/time';
+import { longDate, shortDate, timeOf } from '@/lib/time';
+import { sceneOf } from '@/components/art';
 import { Form, Tap } from '@/components/form';
+import { Refresh } from '@/components/refresh';
+import { PartyHero } from '@/components/scenes';
 import { Photos } from '@/components/photos';
 import { Share } from '@/components/share';
 
@@ -47,26 +50,25 @@ export default async function GatheringPage({ params }: Props) {
 
   return (
     <div className="pb-10">
-      <header className={g.cancelled_at ? 'bg-[#e4e4ea]' : 'bg-sun'}>
-        <div className="page pt-[env(safe-area-inset-top)] pb-5">
-          <div className="flex justify-between">
-            <Link href={g.over ? '/memories' : '/'} className="flex min-h-12 items-center font-semibold underline underline-offset-4">{g.over ? 'Memories' : 'Back to week'}</Link>
+      <Refresh />
+      <PartyHero
+        art={g.art} title={g.title}
+        top={
+          <div className="page relative flex justify-between font-sans">
+            <Link href={g.over ? '/memories' : '/'} className="flex min-h-12 items-center font-semibold underline underline-offset-4">{g.over ? 'Memories' : 'Back'}</Link>
             {isHost && !g.cancelled_at && <Link href={`/g/${g.id}/edit`} className="flex min-h-12 items-center font-semibold underline underline-offset-4">Change</Link>}
           </div>
-          <div className="flex items-center gap-4">
-            <span aria-hidden="true" className="flex-none whitespace-nowrap text-[76px] leading-[0.85] font-extrabold">{Number(dayOf(g.starts_at, tz).slice(8))}</span>
-            <h1 className="text-[27px] leading-[1.08] font-extrabold">{g.title}</h1>
-          </div>
-          {g.cancelled_at && <p className="mt-3 font-bold">This was cancelled.</p>}
-          <p className="mt-3.5">
-            {longDate(g.starts_at, tz)}<br />
-            {timeOf(g.starts_at, tz)} until {timeOf(g.ends_at, tz)}
-            {g.place && <><br />{g.place}. <a className="font-semibold underline underline-offset-4" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.place)}`}>Directions</a></>}
-          </p>
-          {g.note && <p className="mt-2 whitespace-pre-line">{g.note}</p>}
-          <p className="mt-2">Hosted by {isHost ? 'you' : g.host_name}</p>
+        }
+      >
+        {g.cancelled_at ? 'This was cancelled' : <>{longDate(g.starts_at, tz)}<br />{timeOf(g.starts_at, tz)} until {timeOf(g.ends_at, tz)}</>}
+      </PartyHero>
+      <div className="text-white" style={{ background: sceneOf(g.art).deep }}>
+        <div className="page py-4">
+          <p>Hosted by <strong>{isHost ? 'you' : g.host_name}</strong></p>
+          {g.place && <p className="mt-1">{g.place}. <a className="font-semibold underline underline-offset-4" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.place)}`}>Directions</a></p>}
+          {g.note && <p className="mt-1 whitespace-pre-line">{g.note}</p>}
         </div>
-      </header>
+      </div>
 
       <main className="page">
         {g.over && album}

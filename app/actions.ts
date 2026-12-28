@@ -260,21 +260,21 @@ async function postSignal(day: string, kind: string, from: string | null, until:
     const ids = ask && ask.user_id !== user.id ? [ask.user_id as string] : await others(circle.id, user.id);
     const when = day === today ? 'today' : `on ${weekday(day, 'long')}`;
     tell(ids, {
-      title: kind === 'host' ? `${user.name} can host ${when}` : `${user.name} is around ${when}`,
+      title: kind === 'host' ? `${user.name} can host ${when}` : `${user.name} is free ${when}`,
       body: [from && `From ${clockLabel(from)}`, until && `Until ${clockLabel(until)}`].filter(Boolean).join('. ') || circle.name,
-      url: '/',
+      url: `/?d=${day}`,
     });
   }
   return true;
 }
 
-/** The two big buttons on the week. Tapping the one that's on turns it off. */
-export async function tapSignal(kind: 'invite' | 'host' | 'busy') {
+/** The big buttons under the calendar. Tapping the one that's on turns it off. */
+export async function tapSignal(kind: 'invite' | 'host' | 'busy', day: string) {
   const { user, circle } = await requireMember();
-  const today = dayOf(new Date(), circle.timezone);
-  const off = await sql`delete from signals where circle_id = ${circle.id} and user_id = ${user.id} and day = ${today} and kind = ${kind}
+  if (!isDay(day)) return;
+  const off = await sql`delete from signals where circle_id = ${circle.id} and user_id = ${user.id} and day = ${day} and kind = ${kind}
     and expires_at > now() returning 1`;
-  if (!off.length) await postSignal(today, kind, null, null);
+  if (!off.length) await postSignal(day, kind, null, null);
   revalidatePath('/');
 }
 
@@ -291,26 +291,20 @@ export async function saveSignal(_: State, fd: FormData): Promise<State> {
     if (p.past) return { error: 'That time has already passed today.' };
   }
   if (!(await postSignal(day, text(fd, 'kind', 6), from || null, until || null))) return { error: 'Pick a day from today on.' };
-  redirect('/');
+  redirect(`/?d=${day}`);
 }
 
-export async function clearSignal(day: string) {
-  const { user, circle } = await requireMember();
-  if (isDay(day)) await sql`delete from signals where circle_id = ${circle.id} and user_id = ${user.id} and day = ${day}`;
-  revalidatePath('/');
-}
-
-/** "Who's around today?" to the whole circle, once a day. */
-export async function askAround() {
+/** "Who's free?" to the whole circle, once for each day. */
+export async function askAround(day: string) {
   const { user, circle } = await requireMember();
   const today = dayOf(new Date(), circle.timezone);
-  if (!(await others(circle.id, user.id)).length) return;
-  const asked = await sql`insert into asks (circle_id, user_id, day) values (${circle.id}, ${user.id}, ${today}) on conflict do nothing returning 1`;
+  if (!isDay(day) || day < today || day > addDays(today, 60) || !(await others(circle.id, user.id)).length) return;
+  const asked = await sql`insert into asks (circle_id, user_id, day) values (${circle.id}, ${user.id}, ${day}) on conflict do nothing returning 1`;
   if (asked.length) {
     // No need to bother people who already said.
     const ids = await sql`select m.user_id from members m where m.circle_id = ${circle.id} and m.user_id <> ${user.id}
-      and not exists (select 1 from signals s where s.circle_id = m.circle_id and s.user_id = m.user_id and s.day = ${today} and s.expires_at > now())`;
-    tell(ids.map((r) => r.user_id as string), { title: `${user.name} asks: who’s around today?`, body: 'Tap to answer.', url: '/' });
+      and not exists (select 1 from signals s where s.circle_id = m.circle_id and s.user_id = m.user_id and s.day = ${day} and s.expires_at > now())`;
+    tell(ids.map((r) => r.user_id as string), { title: `${user.name} asks: who’s free ${day === today ? 'today' : `on ${weekday(day, 'long')}`}?`, body: 'Tap to answer.', url: '/' });
   }
   revalidatePath('/');
 }

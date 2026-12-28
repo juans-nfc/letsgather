@@ -87,6 +87,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/letsgather npm run dev
 | `lib/notify.ts`, `lib/sms.ts` | Push and texts |
 | `lib/chores.ts` | Day-before reminders and cleanup, every five minutes |
 | `components/art.ts` | The invitation pictures |
+| `components/pictures.ts` | The street, the home screen buttons and the ideas |
 | `db/*.sql` | Schema. Add `003_name.sql` and it runs at the next start. Never edit one that has run |
 
 Run one copy of the app. Reminders are safe with more, but photos live on that machine's disk.

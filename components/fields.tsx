@@ -88,7 +88,7 @@ export function GatheringFields({ v, min }: { v: GatheringValues; min?: string }
       </div>
       <fieldset>
         <legend>Invitation picture</legend>
-        <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-5">
+        <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {Object.entries(ART).map(([key, s]) => (
             <label key={key} className="relative block cursor-pointer text-center text-[15px]">
               <input type="radio" name="art" value={key} defaultChecked={v.art === key} className="peer sr-only" />
