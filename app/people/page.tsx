@@ -1,4 +1,4 @@
-import { createCircle, leaveCircle, removeMember, resetInvite, saveProfile, signOut } from '../actions';
+import { createCircle, leaveCircle, removeMember, renameCircle, resetInvite, saveProfile, signOut } from '../actions';
 import { requireMember } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { APP_URL } from '@/lib/env';
@@ -69,6 +69,15 @@ export default async function People() {
       </section>
 
       <section className="py-5">
+        {circle.is_owner && (
+          <details>
+            <summary className="btn-text">Rename this circle</summary>
+            <Form action={renameCircle} done="Saved." className="mt-2 mb-4 flex flex-col gap-3">
+              <div><label htmlFor="rename">Circle name</label><input id="rename" name="circle" defaultValue={circle.name} maxLength={40} required className="mt-1.5" /></div>
+              <button className="btn">Save</button>
+            </Form>
+          </details>
+        )}
         <details>
           <summary className="btn-text">Start another circle</summary>
           <Form action={createCircle} className="mt-2 mb-4 flex flex-col gap-3">

@@ -35,7 +35,7 @@ export default async function SignalPage() {
           <div><label htmlFor="from">From (optional)</label><input id="from" name="from" type="time" className="mt-1.5" /></div>
           <div><label htmlFor="until">Until (optional)</label><input id="until" name="until" type="time" className="mt-1.5" /></div>
         </div>
-        <button className="btn">Tell {circle.name}</button>
+        <button className="btn">Let everyone know</button>
       </Form>
     </Shell>
   );

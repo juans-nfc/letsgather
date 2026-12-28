@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { askAround, clearSignal, switchCircle, tapSignal, tapTaker } from './actions';
 import { requireMember } from '@/lib/auth';
 import { sql } from '@/lib/db';
-import { upcoming, type Listed } from '@/lib/queries';
+import { peopleIn, upcoming, type Listed } from '@/lib/queries';
 import { addDays, clockLabel, dayOf, shortDate, timeOf, weekday } from '@/lib/time';
 import { Tap } from '@/components/form';
 import { Dot, Shell } from '@/components/shell';
@@ -37,7 +37,7 @@ export default async function Week() {
   const today = dayOf(new Date(), tz);
   const lastDay = addDays(today, 6);
 
-  const [allSignals, gatherings, birthdays, takers, [ask]] = await Promise.all([
+  const [allSignals, gatherings, birthdays, takers, [ask], people] = await Promise.all([
     sql<Signal[]>`select s.user_id, u.name, s.day::text, s.kind, s.from_time::text, s.until_time::text
       from signals s join users u on u.id = s.user_id
       where s.circle_id = ${circle.id} and s.expires_at > now() and s.day <= ${lastDay} order by s.from_time nulls first, u.name`,
@@ -48,6 +48,7 @@ export default async function Week() {
       from takers t join users u on u.id = t.user_id where t.circle_id = ${circle.id} and t.day between ${today} and ${lastDay} order by u.name`,
     sql<{ user_id: string; name: string }[]>`select a.user_id, u.name from asks a join users u on u.id = a.user_id
       where a.circle_id = ${circle.id} and a.day = ${today}`,
+    peopleIn(circle.id, user.id),
   ]);
   const signals = allSignals.filter((s) => s.kind !== 'busy');
   const busy = allSignals.filter((s) => s.kind === 'busy' && s.day === today);
@@ -158,7 +159,7 @@ export default async function Week() {
       <section className="py-5">
         {!needsAnswer && (
           <>
-        <h2 className="font-semibold">Around today? Tell {circle.name}.</h2>
+        <h2 className="font-semibold">Are you around today?</h2>
         <div className="mt-2.5 grid grid-cols-2 gap-2.5">
           {([['invite', 'Invite me'], ['host', 'I’ll host']] as const).map(([kind, label]) => (
             <form key={kind} action={tapSignal.bind(null, kind)}>
@@ -169,8 +170,14 @@ export default async function Week() {
           </>
         )}
         <Link href="/signal" className="btn-text mt-1">Another day, or set times</Link>
-        {needsAnswer ? null : ask ? (
-          <p className="mt-3">{ask.user_id === user.id ? `You asked ${circle.name} who’s around today. Answers show up above.` : `${ask.name} asked who’s around today.`}</p>
+        {needsAnswer ? null : !people.length ? (
+          <div className="mt-4 bg-sun p-4">
+            <h2 className="text-[20px] leading-tight font-extrabold">You’re the only one here so far</h2>
+            <p className="mt-1">Invite your people, and you’ll see when they’re around.</p>
+            <Link href="/people" className="btn mt-3 w-full">Invite people</Link>
+          </div>
+        ) : ask ? (
+          <p className="mt-3">{ask.user_id === user.id ? 'You asked everyone who’s around today. Answers show up above.' : `${ask.name} asked who’s around today.`}</p>
         ) : (
           <form action={askAround}><Tap className="btn-line mt-3 w-full">Ask who’s around today</Tap></form>
         )}

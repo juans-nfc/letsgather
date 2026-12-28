@@ -181,6 +181,16 @@ export async function createCircle(_: State, fd: FormData): Promise<State> {
   redirect('/people');
 }
 
+export async function renameCircle(_: State, fd: FormData): Promise<State> {
+  const { circle } = await requireMember();
+  const name = text(fd, 'circle', 40);
+  if (!circle.is_owner) return { error: 'Only the person who runs the circle can rename it.' };
+  if (!name) return { error: 'Give the circle a name.' };
+  await sql`update circles set name = ${name} where id = ${circle.id}`;
+  revalidatePath('/', 'layout');
+  return { ok: Date.now() };
+}
+
 export async function switchCircle(id: string) {
   const { circles } = await requireMember();
   if (circles.some((c) => c.id === id)) {
@@ -294,6 +304,7 @@ export async function clearSignal(day: string) {
 export async function askAround() {
   const { user, circle } = await requireMember();
   const today = dayOf(new Date(), circle.timezone);
+  if (!(await others(circle.id, user.id)).length) return;
   const asked = await sql`insert into asks (circle_id, user_id, day) values (${circle.id}, ${user.id}, ${today}) on conflict do nothing returning 1`;
   if (asked.length) {
     // No need to bother people who already said.

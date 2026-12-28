@@ -22,6 +22,7 @@ export default async function Welcome() {
         {!invited && !circles.length && (
           <div>
             <label htmlFor="circle">Name your circle</label>
+            <p className="font-normal text-soft">What you call the group, like Family or Close friends. You can change it later.</p>
             <input id="circle" name="circle" placeholder="Family" maxLength={40} required className="mt-1.5" />
           </div>
         )}
