@@ -1,6 +1,7 @@
 import { generateVAPIDKeys, sendNotification } from 'web-push';
 import { sql } from './db';
 import { APP_URL } from './env';
+import { makeT, type T } from './i18n';
 import { canText, sendText } from './sms';
 
 type Keys = { publicKey: string; privateKey: string };
@@ -15,19 +16,23 @@ export async function vapidKeys(): Promise<Keys> {
 }
 
 export type Alert = { title: string; body: string; url: string };
+/** Written once per language, so everyone reads it in their own. */
+export type Message = (t: T) => Alert;
 
 /** Push to every device that turned alerts on. People who asked for texts and have no push device get a text. */
-export async function notify(userIds: string[], alert: Alert) {
+export async function notify(userIds: string[], message: Message) {
   if (!userIds.length) return;
   const keys = await vapidKeys();
-  const subs = await sql`select * from push_subscriptions where user_id in ${sql(userIds)}`;
+  const alerts = { en: message(makeT('en')), es: message(makeT('es')) };
+  const subs = await sql<{ endpoint: string; p256dh: string; auth: string; user_id: string; lang: 'en' | 'es' }[]>`
+    select s.*, coalesce(u.lang, 'en') as lang from push_subscriptions s join users u on u.id = s.user_id where s.user_id in ${sql(userIds)}`;
   const reached = new Set<string>();
   await Promise.all(
     subs.map(async (s) => {
       try {
         await sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          JSON.stringify(alert),
+          JSON.stringify(alerts[s.lang]),
           {
             vapidDetails: {
               subject: APP_URL.startsWith('https://') ? APP_URL : 'mailto:admin@example.com',
@@ -49,10 +54,10 @@ export async function notify(userIds: string[], alert: Alert) {
   if (!canText) return;
   const rest = userIds.filter((id) => !reached.has(id));
   if (!rest.length) return;
-  const phones = await sql`select phone from users where sms_alerts and id in ${sql(rest)}`;
+  const phones = await sql<{ phone: string; lang: 'en' | 'es' }[]>`select phone, coalesce(lang, 'en') as lang from users where sms_alerts and id in ${sql(rest)}`;
   await Promise.all(
     phones.map((p) =>
-      sendText(p.phone, `${alert.title}. ${alert.body} ${APP_URL}${alert.url}`).catch((e) => console.error('[text]', e.message)),
+      sendText(p.phone, `${alerts[p.lang].title}. ${alerts[p.lang].body} ${APP_URL}${alerts[p.lang].url}`).catch((e) => console.error('[text]', e.message)),
     ),
   );
 }

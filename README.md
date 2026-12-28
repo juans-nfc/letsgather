@@ -2,7 +2,7 @@
 
 See who's around, get together, keep the photos. A private web app for a small circle of family or friends.
 
-Next.js 16, Postgres 16, Tailwind 4. Photos are stored on disk, everything else in Postgres.
+Next.js 16, Postgres 16, Tailwind 4. Photos are stored on disk, everything else in Postgres. In English and Spanish.
 
 ## Install
 
@@ -61,6 +61,14 @@ A Cloudflare Tunnel pointed at `http://localhost:3000` works with no other setti
 - **Text alerts (optional):** set `TWILIO_FROM`. US carriers require that number to be registered (A2P 10DLC) first. A "Text me alerts" checkbox then appears under People.
 - **Invitations** never use Twilio. The host sends the link from their own phone.
 
+## Photos and videos
+
+Photos can be up to 25 MB and videos up to 500 MB or 10 minutes. Videos arrive in 8 MB pieces, so the 26 MB proxy limit above still fits, and `ffmpeg` (included in the image) converts them one at a time to a format every phone can play. A minute of video takes roughly 10 to 25 MB on disk. Uploads stop when the disk is nearly full.
+
+## Languages
+
+People see the app in their phone's language, English or Spanish, and can switch at the bottom of any page or under People. All the Spanish is in `lib/es.ts`. A new English phrase without a Spanish one fails the type check.
+
 ## Alerts
 
 Push alerts need HTTPS and are turned on per device under People. On iPhone, the app has to be added to the Home Screen first.
@@ -85,9 +93,12 @@ DATABASE_URL=postgres://user:password@localhost:5432/letsgather npm run dev
 | `lib/auth.ts` | Sessions, and who may see what |
 | `lib/queries.ts` | Shared reads |
 | `lib/notify.ts`, `lib/sms.ts` | Push and texts |
-| `lib/chores.ts` | Day-before reminders and cleanup, every five minutes |
+| `lib/series.ts` | Repeating gatherings. Two months of dates are kept ready |
+| `lib/videos.ts` | Video conversion |
+| `lib/es.ts` | Spanish |
+| `lib/chores.ts` | Reminders, repeats and cleanup, every five minutes |
 | `components/art.ts` | The invitation pictures |
 | `components/pictures.ts` | The street, the home screen buttons and the ideas |
-| `db/*.sql` | Schema. Add `004_name.sql` and it runs at the next start. Never edit one that has run |
+| `db/*.sql` | Schema. Add `005_name.sql` and it runs at the next start. Never edit one that has run |
 
 Run one copy of the app. Reminders are safe with more, but photos live on that machine's disk.

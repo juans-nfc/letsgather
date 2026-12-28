@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useT } from './lang';
 
 type Status = 'checking' | 'off' | 'on' | 'blocked' | 'install' | 'unsupported';
 
 /** Turns push alerts on for this phone or computer. */
 export function Alerts() {
+  const t = useT();
   const [status, setStatus] = useState<Status>('checking');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -36,7 +38,7 @@ export function Alerts() {
       }
       setStatus('on');
     } catch {
-      setError('Alerts could not be turned on. Try again.');
+      setError(t('Alerts could not be turned on. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -58,16 +60,16 @@ export function Alerts() {
 
   return (
     <div>
-      {status === 'off' && <button type="button" disabled={busy} onClick={turnOn} className="btn w-full">Turn on alerts</button>}
-      {status === 'on' && <p>Alerts are on for this device. <button type="button" disabled={busy} onClick={turnOff} className="btn-text">Turn off</button></p>}
-      {status === 'blocked' && <p>Alerts are blocked. Allow notifications for this site in your phone’s settings, then come back.</p>}
+      {status === 'off' && <button type="button" disabled={busy} onClick={turnOn} className="btn w-full">{t('Turn on alerts')}</button>}
+      {status === 'on' && <p>{t('Alerts are on for this device.')} <button type="button" disabled={busy} onClick={turnOff} className="btn-text">{t('Turn off')}</button></p>}
+      {status === 'blocked' && <p>{t('Alerts are blocked. Allow notifications for this site in your phone’s settings, then come back.')}</p>}
       {status === 'install' && (
         <div>
-          <p>iPhones only allow alerts from apps on the Home Screen:</p>
-          <ol className="mt-2 list-decimal space-y-1 pl-6"><li>Open this page in Safari</li><li>Tap Share, then Add to Home Screen</li><li>Open Let’s Gather from there and come back here</li></ol>
+          <p>{t('iPhones only allow alerts from apps on the Home Screen:')}</p>
+          <ol className="mt-2 list-decimal space-y-1 pl-6"><li>{t('Open this page in Safari')}</li><li>{t('Tap Share, then Add to Home Screen')}</li><li>{t('Open Let’s Gather from there and come back here')}</li></ol>
         </div>
       )}
-      {status === 'unsupported' && <p>This browser can’t show alerts.</p>}
+      {status === 'unsupported' && <p>{t('This browser can’t show alerts.')}</p>}
       {error && <p role="alert" className="mt-2 font-semibold text-red">{error}</p>}
     </div>
   );

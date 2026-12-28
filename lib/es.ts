@@ -1,0 +1,148 @@
+/** English on the left exactly as it appears in the app, Spanish on the right. {names} in braces are filled in. */
+export const es = {
+  // Menu and common words
+  'Week': 'Semana', 'Memories': 'Recuerdos', 'People': 'Gente', 'Main menu': 'Menú principal',
+  'Today': 'Hoy', 'Tomorrow': 'Mañana', 'today': 'hoy', 'tomorrow': 'mañana', 'tonight': 'esta noche',
+  'on {day}': 'el {day}', 'You': 'Tú', 'someone': 'alguien', 'Back': 'Volver', 'Change': 'Cambiar', 'Close': 'Cerrar',
+  'Save': 'Guardar', 'Saved.': 'Guardado.', 'Saving': 'Guardando', 'Send': 'Enviar', 'Add': 'Agregar', 'Remove': 'Quitar',
+  'Remove {name}': 'Quitar {name}', 'Delete': 'Borrar', 'Undo': 'Deshacer', 'Next': 'Siguiente', 'Previous': 'Anterior',
+  'Try again': 'Intentar de nuevo', 'Join': 'Unirme', 'Day': 'Día', 'Month': 'Mes', 'Where': 'Dónde',
+  '{a} and {b}': '{a} y {b}', '{a}, {b} and {n} more': '{a}, {b} y {n} más',
+  '{date} at {time}': '{date}, {time}', '{start} until {end}': '{start} a {end}',
+
+  // Signing in
+  'Sign in': 'Entrar', 'Sign out': 'Cerrar sesión', 'Get your people together': 'Reúne a tu gente',
+  'Your mobile number': 'Tu número de celular', 'Text me a code': 'Mándame un código',
+  'No password. We only text you the code, and any alerts you turn on yourself. Message and data rates may apply.':
+    'Sin contraseña. Solo te mandamos el código por mensaje, y los avisos que tú actives. Pueden aplicar tarifas de mensajes y datos.',
+  'Enter your code': 'Escribe tu código', 'Check your texts': 'Revisa tus mensajes', 'The 6 digits we sent to {phone}': 'Los 6 números que mandamos al {phone}',
+  'Nothing came? New numbers need an invite link from someone in the group first. If you have one, open it again.':
+    '¿No llegó nada? Los números nuevos necesitan primero un enlace de invitación de alguien del grupo. Si ya tienes uno, ábrelo otra vez.',
+  'Use a different number': 'Usar otro número', 'Welcome': 'Bienvenido',
+  '{code} is your Let’s Gather code. It works for 10 minutes.': '{code} es tu código de Let’s Gather. Sirve por 10 minutos.',
+  'That number doesn’t look right. Use all 10 digits, like 509 555 0142.': 'Ese número no se ve bien. Escribe los 10 dígitos, como 509 555 0142.',
+  'Too many codes were asked for. Wait 15 minutes, then try again.': 'Se pidieron demasiados códigos. Espera 15 minutos e intenta de nuevo.',
+  'The text could not be sent. Check the number and try again.': 'No se pudo mandar el mensaje. Revisa el número e intenta de nuevo.',
+  'That code has expired. Go back and ask for a new one.': 'Ese código ya venció. Regresa y pide uno nuevo.',
+  'That code isn’t right. Check the newest text and try again.': 'Ese código no es correcto. Revisa el último mensaje e intenta de nuevo.',
+
+  // How it works
+  'How it works': 'Cómo funciona', 'Say you’re free': 'Di que estás libre',
+  'One tap tells your people you’re up for something, or that they can come to your place.': 'Con un toque tu gente sabe que tienes ganas de hacer algo, o que pueden ir a tu casa.',
+  'Make a plan': 'Haz un plan', 'Pick a day and send an illustrated invitation. Everyone answers with one tap.': 'Escoge un día y manda una invitación ilustrada. Todos contestan con un toque.',
+  'Keep the memories': 'Guarda los recuerdos', 'Everyone’s photos from that day end up in one album.': 'Las fotos de todos de ese día quedan en un solo álbum.',
+
+  // Groups
+  'Your group': 'Tu grupo', 'You’re looking at': 'Estás viendo', 'All my groups': 'Todos mis grupos', 'Everything on one calendar': 'Todo en un calendario',
+  'You’re here': 'Estás aquí', 'Just you': 'Solo tú', '{n} people': '{n} personas', 'Start another group': 'Crear otro grupo',
+  'Change this group’s name or picture': 'Cambiar el nombre o la imagen del grupo', 'Start your group': 'Crea tu grupo', 'Name your group': 'Ponle nombre a tu grupo',
+  'Like Family or Close friends. You can change it later, and start more groups.': 'Como Familia o Amigos. Puedes cambiarlo después y crear más grupos.',
+  'Family': 'Familia', 'Close friends': 'Amigos cercanos', 'Get started': 'Empezar', 'Group name': 'Nombre del grupo', 'Group picture': 'Imagen del grupo', 'Create the group': 'Crear el grupo',
+  'Each group has its own people, calendar and photos. Nobody in one can see the other.': 'Cada grupo tiene su propia gente, calendario y fotos. Nadie de uno puede ver el otro.',
+  'Everyone in the group sees this.': 'Todos en el grupo ven esto.', 'Save for everyone': 'Guardar para todos', 'Saved for everyone.': 'Guardado para todos.',
+  'Change the name or picture': 'Cambiar el nombre o la imagen', 'Give it a nickname only you see': 'Ponle un apodo que solo tú ves', 'Change your nickname for it': 'Cambiar tu apodo para el grupo',
+  'Your nickname for {group}': 'Tu apodo para {group}', 'Leave it empty to use the real name.': 'Déjalo vacío para usar el nombre real.',
+  'You call it {name}': 'Tú le dices {name}', 'You run this group': 'Tú administras este grupo', '{name} runs this group': '{name} administra este grupo',
+  'Give your group a name, like Family.': 'Ponle nombre a tu grupo, como Familia.', 'Give the group a name.': 'Ponle nombre al grupo.',
+  'Only the person who runs the group can change this.': 'Solo quien administra el grupo puede cambiar esto.', 'You’re not in that group anymore.': 'Ya no estás en ese grupo.',
+  'That invite link was replaced. Ask for the new one.': 'Ese enlace de invitación ya cambió. Pide el nuevo.',
+  'Join {group}': 'Unirme a {group}', 'Join {group} on Let’s Gather': 'Únete a {group} en Let’s Gather', 'You’re invited to {group}': 'Te invitaron a {group}',
+  '{name} uses Let’s Gather to get the group together. Only people in the group can see it.': '{name} usa Let’s Gather para reunir al grupo. Solo la gente del grupo puede verlo.',
+  'See who’s free, and get together.': 'Mira quién está libre y reúnanse.', 'This link was replaced': 'Este enlace ya cambió', 'Ask the person who sent it for the new one.': 'Pídele el nuevo a quien te lo mandó.',
+  'Join {group} on Let’s Gather, so we can see who’s free and get together.': 'Únete a {group} en Let’s Gather para ver quién está libre y reunirnos.',
+  'Invite someone to {group}': 'Invitar a alguien a {group}', 'Replace the invite link': 'Cambiar el enlace de invitación', 'Make a new link? The old one stops working.': '¿Crear un enlace nuevo? El anterior dejará de funcionar.',
+  'Remove {name} from {group}? The invite link will change too.': '¿Quitar a {name} de {group}? El enlace de invitación también cambiará.',
+  'Leave {group}': 'Salir de {group}', 'Leave {group}? You’ll need a new invite to come back.': '¿Salir de {group}? Necesitarás otra invitación para volver.',
+  'Whose people do you want to see?': '¿De qué grupo quieres ver a la gente?', 'Which group is it for?': '¿Para qué grupo es?', 'For {group}': 'Para {group}',
+
+  // The calendar
+  'Welcome, {name}': 'Hola, {name}', 'What are you doing {when}, {name}?': '¿Qué vas a hacer {when}, {name}?',
+  '{names} is free {when}': '{names} está libre {when}', '{names} are free {when}': '{names} están libres {when}',
+  'First, bring in your people': 'Primero, trae a tu gente',
+  'You’re the only one in {group} so far. Text this link to family or friends, and they’ll show up on your calendar.': 'Por ahora solo estás tú en {group}. Mándales este enlace a tu familia o amigos y aparecerán en tu calendario.',
+  'Text them the link': 'Mandarles el enlace', 'This week': 'Esta semana', 'Week of {day}': 'Semana del {day}', 'Previous week': 'Semana anterior', 'Next week': 'Semana siguiente',
+  'Tap a day. Circles are people who are free, squares are people who can host.': 'Toca un día. Los círculos son quienes están libres; los cuadros, quienes ponen la casa.',
+  'Nothing happened here.': 'No hubo nada este día.', 'Nothing yet. Be the one who starts something.': 'Todavía nada. Empieza tú algo.',
+  '{name} is free': '{name} está libre', '{you} are free': '{you} estás libre', '{name} can host': '{name} puede poner la casa', '{you} can host': '{you} pones la casa',
+  'after {time}': 'desde {time}', 'until {time}': 'hasta {time}', 'Would come: {names}': 'Irían: {names}', 'Can’t make it: {names}': 'No pueden: {names}',
+  'Invite': 'Invitar', 'Invite {name}': 'Invitar a {name}', 'I’d come': 'Yo iría', 'Plan it': 'Organizarlo', 'Host something': 'Organizar algo',
+  'It’s your birthday': 'Es tu cumpleaños', '{name}’s birthday': 'Cumpleaños de {name}', 'Coming up later': 'Más adelante',
+  'I’m free': 'Estoy libre', 'You’re free': 'Estás libre', 'I’ll host': 'Yo pongo la casa', 'You can host': 'Tú pones la casa', 'I can’t': 'No puedo',
+  'Everyone can see it. Tap to undo.': 'Todos lo ven. Toca para deshacer.', 'Let people know you’re up for something {when}.': 'Avísales que tienes ganas de hacer algo {when}.',
+  'Tell people they can come to your place.': 'Diles que pueden ir a tu casa.', 'Tell all your groups at once.': 'Avísales a todos tus grupos a la vez.', 'Tell all your groups they can come over.': 'Diles a todos tus grupos que pueden ir a tu casa.',
+  'Who’s free?': '¿Quién está libre?', 'Ask everyone. They answer with a tap.': 'Pregúntales a todos. Contestan con un toque.', 'Ask all your groups. They answer with a tap.': 'Pregúntales a todos tus grupos. Contestan con un toque.',
+  'You asked': 'Ya preguntaste', '{name} asked': '{name} preguntó', 'Answers show up on this day.': 'Las respuestas aparecen en este día.', 'Add people': 'Agregar gente', 'Then you can ask who’s free.': 'Así podrás preguntar quién está libre.',
+  'Plan something': 'Organizar algo', 'Send out real invitations.': 'Manda invitaciones de verdad.', 'Only free for part of the day?': '¿Solo estás libre un rato?',
+  'Need an idea?': '¿Necesitas una idea?', 'Tap one and most of the invitation is done.': 'Toca una y la invitación queda casi lista.',
+  'Taco night': 'Noche de tacos', 'Game night': 'Noche de juegos', 'Movie night': 'Noche de película', 'Carne asada': 'Carne asada', 'Coffee and pan dulce': 'Café y pan dulce', 'Around the fire pit': 'Alrededor de la fogata',
+  'When are you free?': '¿Cuándo estás libre?', 'What should people know?': '¿Qué quieres decirles?', 'From (optional)': 'Desde (opcional)', 'Until (optional)': 'Hasta (opcional)', 'Let everyone know': 'Avisarles a todos',
+  'This goes to all your groups.': 'Esto les llega a todos tus grupos.', 'Check the times.': 'Revisa las horas.', 'The end time has to be later than the start.': 'La hora final tiene que ser después del inicio.',
+  'That time has already passed today.': 'Esa hora ya pasó hoy.', 'Pick a day from today on.': 'Escoge un día de hoy en adelante.',
+
+  // Planning a gathering
+  'Plan a gathering': 'Organizar una reunión', 'What is it?': '¿Qué es?', 'Sunday dinner': 'Comida del domingo', 'Starts': 'Empieza', 'Ends': 'Termina',
+  'Our house, or an address': 'Nuestra casa, o una dirección', 'Note to guests (optional)': 'Nota para los invitados (opcional)', 'Come hungry. Kids welcome.': 'Vengan con hambre. Niños bienvenidos.',
+  'Invitation picture': 'Imagen de la invitación', 'Bonfire': 'Fogata', 'Birthday': 'Cumpleaños', 'Cookout': 'Asado', 'Dinner': 'Comida', 'Celebration': 'Celebración', 'Games': 'Juegos', 'Movie': 'Película', 'Coffee': 'Café',
+  'Repeats': 'Se repite', 'Just this once': 'Solo esta vez', 'Every week': 'Cada semana', 'Every two weeks': 'Cada dos semanas', 'Every month': 'Cada mes', 'Every month, on the same date': 'Cada mes, en la misma fecha',
+  'Who’s invited?': '¿A quién invitas?', 'All of {group}': 'Todos en {group}', 'Pick people': 'Escoger personas', 'Nobody else in {group} will see it.': 'Nadie más en {group} lo verá.', 'Send the invitation': 'Mandar la invitación',
+  'You can also invite people outside {group} with a link on the next screen.': 'En la siguiente pantalla también puedes invitar con un enlace a gente fuera de {group}.',
+  'Give it a name, like Sunday dinner.': 'Ponle un nombre, como Comida del domingo.', 'Pick the day, and when it starts and ends.': 'Escoge el día, y a qué hora empieza y termina.', 'Check the start and end times.': 'Revisa la hora de inicio y la final.',
+  'That time has already passed. Pick a later one.': 'Esa hora ya pasó. Escoge una más tarde.', 'Pick at least one person, or invite everyone.': 'Escoge al menos a una persona, o invita a todos.',
+  'Change details': 'Cambiar detalles', 'Save changes': 'Guardar cambios',
+  'If the time or place changes, everyone who’s coming gets an alert. Guests who used the link need a text from you.': 'Si cambia la hora o el lugar, todos los que van reciben un aviso. A los invitados que usaron el enlace tienes que mandarles mensaje tú.',
+  'This one repeats. What should change?': 'Esta se repite. ¿Qué quieres cambiar?', 'Only this date': 'Solo esta fecha', 'This and all later dates': 'Esta y las que siguen',
+  'Cancel this gathering': 'Cancelar esta reunión', 'Cancel only this date': 'Cancelar solo esta fecha', 'Cancel {title}? Everyone who’s coming will be told.': '¿Cancelar {title}? Se les avisará a todos los que van.',
+  'Stop repeating after this date': 'Dejar de repetir después de esta fecha', 'Remove every date after this one?': '¿Quitar todas las fechas después de esta?', 'Only the host can change this.': 'Solo quien organiza puede cambiar esto.',
+
+  // A gathering
+  'Hosted by {name}': 'Organiza {name}', 'You’re hosting': 'Tú organizas', '{name} is hosting': 'Organiza {name}', 'Directions': 'Cómo llegar', 'This was cancelled': 'Se canceló', 'Cancelled': 'Cancelada',
+  'Are you going?': '¿Vas a ir?', 'You’re going': 'Vas a ir', 'You might go': 'Tal vez vas', 'You can’t make it': 'No puedes ir', 'I’m in': 'Ahí estaré', 'Maybe': 'Tal vez', 'Can’t': 'No puedo',
+  'Counting you, how many?': 'Contándote, ¿cuántos?', 'One fewer': 'Uno menos', 'One more': 'Uno más', '{n} going': 'Van {n}', '{n} went': 'Fueron {n}', 'Nobody yet.': 'Nadie todavía.',
+  'No answer yet: {names}': 'Sin contestar: {names}', 'Only the people invited can see this.': 'Solo los invitados pueden ver esto.',
+  'Who’s bringing what': 'Quién lleva qué', 'I’ll bring it': 'Yo lo llevo', 'I’ll bring {item}': 'Yo llevo {item}', 'Stop bringing {item}': 'Ya no llevar {item}', 'Something to bring': 'Algo para llevar', 'Ice, chairs, dessert': 'Hielo, sillas, postre',
+  'Type what’s needed, like ice.': 'Escribe qué hace falta, como hielo.', 'That’s a long list. Remove something first.': 'La lista está muy larga. Quita algo primero.',
+  'Invite more people': 'Invitar a más gente', 'Anyone with the link can answer. They don’t need an account.': 'Cualquiera con el enlace puede contestar. No necesitan cuenta.', 'See the invitation': 'Ver la invitación',
+  'Text the invite link': 'Mandar el enlace por mensaje', 'You’re invited: {title}': 'Te invito: {title}', 'Add to my calendar': 'Agregar a mi calendario',
+  'Comments': 'Comentarios', 'Write a comment': 'Escribe un comentario', 'Say something': 'Di algo', 'Type a comment first.': 'Escribe un comentario primero.', 'Delete this comment?': '¿Borrar este comentario?', 'Delete comment by {name}': 'Borrar el comentario de {name}',
+  'Copied. Paste it into a text.': 'Copiado. Pégalo en un mensaje.', 'Copy this link:': 'Copia este enlace:',
+
+  // Photos and videos
+  'Photos and videos': 'Fotos y videos', 'Add photos or videos': 'Agregar fotos o videos', 'Add photos': 'Agrega fotos', 'See the photos': 'Ver las fotos', '1 photo': '1 foto', '{n} photos': '{n} fotos', 'From {name}': 'De {name}', 'Open photo': 'Abrir foto', 'Play video': 'Ver video',
+  'Adding {n} of {total}': 'Agregando {n} de {total}', 'Keep this page open until it’s done.': 'Deja esta página abierta hasta que termine.', 'Getting the video ready': 'Preparando el video', 'This video couldn’t be opened': 'No se pudo abrir este video',
+  '{n} of {total} didn’t go through.': '{n} de {total} no se pudieron subir.', 'A photo was too big to send.': 'Una foto era demasiado grande.', 'The connection dropped.': 'Se cortó la conexión.', 'That didn’t work. Try again.': 'No funcionó. Intenta de nuevo.', 'Remove this for everyone?': '¿Quitar esto para todos?',
+  'Sign in or answer the invitation first.': 'Primero entra o contesta la invitación.', 'This album is full.': 'Este álbum está lleno.', 'That photo is over 25 MB.': 'Esa foto pesa más de 25 MB.', 'That file isn’t a photo we can open.': 'Ese archivo no es una foto que podamos abrir.',
+  'That file isn’t a video we can open.': 'Ese archivo no es un video que podamos abrir.', 'That video is over 500 MB. Send a shorter one.': 'Ese video pesa más de 500 MB. Manda uno más corto.', 'The server is out of space. Tell the person who runs it.': 'El servidor se quedó sin espacio. Avísale a quien lo administra.',
+  'Nothing here yet': 'Todavía no hay nada', 'After a gathering ends it moves here, with everyone’s photos and videos in one place.': 'Cuando termina una reunión pasa aquí, con las fotos y videos de todos en un solo lugar.', 'Plan the first one': 'Organizar la primera',
+
+  // You
+  'Your name': 'Tu nombre', 'Birthday (optional)': 'Cumpleaños (opcional)', 'Birthday {day}': 'Cumple el {day}', '{name} (you)': '{name} (tú)', 'Add your photo': 'Agregar tu foto', 'Change photo': 'Cambiar foto',
+  'Add the name your people call you.': 'Escribe el nombre que usa tu gente.', 'Pick both the month and the day, or leave both empty.': 'Escoge el mes y el día, o deja los dos vacíos.', 'That birthday isn’t a real date.': 'Esa fecha de cumpleaños no existe.',
+  'Text me alerts when this phone can’t show them. Message and data rates may apply. Reply STOP to end.': 'Mándame los avisos por mensaje cuando este teléfono no pueda mostrarlos. Pueden aplicar tarifas de mensajes y datos. Responde STOP para dejar de recibirlos.',
+  'Your calendar': 'Tu calendario', 'Subscribe once and every gathering shows up in your phone’s calendar.': 'Suscríbete una vez y todas las reuniones aparecen en el calendario de tu teléfono.', 'Subscribe': 'Suscribirme',
+  'Google Calendar or another app': 'Google Calendar u otra aplicación', 'Add a calendar from this web address. Keep it private:': 'Agrega un calendario con esta dirección. No la compartas:',
+
+  // Alerts
+  'Alerts': 'Avisos', 'Know when someone’s free, or when you’re invited.': 'Entérate cuando alguien esté libre o cuando te inviten.', 'Turn on alerts': 'Activar avisos', 'Turn off': 'Desactivar',
+  'Alerts are on': 'Los avisos están activados', 'This is what they look like.': 'Así se ven.', 'Alerts are on for this device.': 'Los avisos están activados en este aparato.',
+  'Alerts are blocked. Allow notifications for this site in your phone’s settings, then come back.': 'Los avisos están bloqueados. Permite las notificaciones de este sitio en los ajustes de tu teléfono y vuelve.',
+  'iPhones only allow alerts from apps on the Home Screen:': 'El iPhone solo permite avisos de aplicaciones en la pantalla de inicio:', 'Open this page in Safari': 'Abre esta página en Safari', 'Tap Share, then Add to Home Screen': 'Toca Compartir y luego Agregar a inicio',
+  'Open Let’s Gather from there and come back here': 'Abre Let’s Gather desde ahí y vuelve aquí', 'This browser can’t show alerts.': 'Este navegador no puede mostrar avisos.', 'Alerts could not be turned on. Try again.': 'No se pudieron activar los avisos. Intenta de nuevo.',
+  '{name} joined {group}': '{name} se unió a {group}', 'Say hi next time you gather.': 'Salúdense la próxima vez que se reúnan.',
+  '{name} is free {when}': '{name} está libre {when}', '{name} can host {when}': '{name} puede poner la casa {when}', 'From {time}': 'Desde {time}', 'Until {time}': 'Hasta {time}',
+  '{name} asks: who’s free {when}?': '{name} pregunta: ¿quién está libre {when}?', 'Tap to answer.': 'Toca para contestar.', '{name} would come {when}': '{name} iría {when}', 'Tap to plan it.': 'Toca para organizarlo.',
+  '{name} invited you: {title}': '{name} te invitó: {title}', '{title} changed': 'Cambió: {title}', 'Now {when}': 'Ahora: {when}', '{title} is off': 'Se canceló: {title}', '{name} cancelled it: {when}': '{name} la canceló: {when}',
+  '{title} won’t repeat anymore': 'Ya no se repetirá: {title}', 'The last one is {when}': 'La última es: {when}', '{title} is today': 'Hoy: {title}', '{title} is tomorrow': 'Mañana: {title}',
+  '{name} is coming': '{name} va a ir', '{name} might come': '{name} tal vez va', '{name} can’t make it': '{name} no puede ir', '{title}, party of {n}': '{title}, van {n}',
+
+  // Guests with the link
+  'Invitation': 'Invitación', '{name} invited you.': '{name} te invitó.', 'This invitation isn’t here': 'Esta invitación no está aquí', 'Check that the whole link was copied, or ask for it again.': 'Revisa que hayas copiado el enlace completo, o pídelo otra vez.',
+  '{name} had to cancel this one.': '{name} tuvo que cancelar.', 'This one already happened.': 'Esta ya pasó.', 'Thanks for coming, {name}. Add your photos and videos below.': 'Gracias por venir, {name}. Agrega tus fotos y videos abajo.',
+  'This is what guests see. Their buttons to answer go here.': 'Esto es lo que ven los invitados. Aquí van sus botones para contestar.', 'You. Undo': 'Tú. Deshacer', 'Still needed': 'Hace falta', 'Keep this link. After the party, it’s where everyone’s photos go.': 'Guarda este enlace. Después de la fiesta, aquí van las fotos de todos.',
+  '{n} are going. Are you?': 'Van {n}. ¿Y tú?', 'How many of you?': '¿Cuántos son?', 'No account or download needed.': 'No necesitas cuenta ni descargar nada.', 'Change my answer': 'Cambiar mi respuesta',
+  'See you there, {name}': 'Allá nos vemos, {name}', 'Hope you can make it, {name}': 'Ojalá puedas, {name}', 'Thanks for letting us know, {name}': 'Gracias por avisar, {name}', '{host} has you down for {n}.': '{host} ya te apuntó: {n}.', '{host} got your answer.': '{host} ya recibió tu respuesta.',
+  'This invitation no longer exists.': 'Esta invitación ya no existe.', 'This gathering isn’t taking answers anymore.': 'Esta reunión ya no recibe respuestas.', 'Add your name so the host knows who’s coming.': 'Escribe tu nombre para que sepan quién va.', 'Tap one of the answers.': 'Toca una de las respuestas.', 'The guest list is full. Text the host directly.': 'La lista está llena. Mándale mensaje a quien organiza.',
+
+  // When something goes wrong
+  'We can’t find that': 'No encontramos eso', 'It may have been removed, or it belongs to a group you’re not in.': 'Puede que lo hayan quitado, o que sea de un grupo en el que no estás.', 'Go to this week': 'Ir a esta semana',
+  'Something broke on our side': 'Algo falló de nuestro lado', 'Your answers and photos are safe. Try again in a moment.': 'Tus respuestas y fotos están a salvo. Intenta de nuevo en un momento.',
+} as const;

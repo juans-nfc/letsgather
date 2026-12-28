@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     insert into push_subscriptions (endpoint, user_id, p256dh, auth) values (${endpoint}, ${user.id}, ${keys.p256dh}, ${keys.auth})
     on conflict (endpoint) do update set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth
     returning (xmax = 0) as fresh`;
-  if (added[0].fresh) await notify([user.id], { title: 'Alerts are on', body: 'This is what they look like.', url: '/' });
+  if (added[0].fresh) await notify([user.id], (t) => ({ title: t('Alerts are on'), body: t('This is what they look like.'), url: '/' }));
   return NextResponse.json({ ok: true });
 }
 

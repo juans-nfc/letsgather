@@ -8,8 +8,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const to = req.nextUrl.searchParams.get('to') ?? '/';
   const user = await currentUser();
-  if (user && (await circlesOf(user.id)).some((c) => c.id === id)) {
-    (await cookies()).set('lg_circle', id, { ...cookieOptions, maxAge: 400 * 86_400 });
+  const jar = await cookies();
+  // On "All my groups", the calendar already shows this group, so stay there.
+  const stay = jar.get('lg_circle')?.value === 'all' && /^\/(\?|$)/.test(to);
+  if (user && !stay && (await circlesOf(user.id)).some((c) => c.id === id)) {
+    jar.set('lg_circle', id, { ...cookieOptions, maxAge: 400 * 86_400 });
   }
   // Only ever to a page of ours.
   const safe = /^\/(?![/\\])[\x21-\x7e]*$/.test(to) ? to : '/';

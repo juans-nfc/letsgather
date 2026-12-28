@@ -1,3 +1,5 @@
+import type { Key } from '@/lib/i18n';
+
 /** App illustrations. Like art.ts, nothing a person types ever goes in here. */
 
 const house = (x: number, w: number, h: number, wall: string, side: string, roof: string, lit: string) => {
@@ -64,7 +66,7 @@ export const DO = {
 } as const;
 
 /** Tap one and the form is already half filled in. */
-export const IDEAS = [
+export const IDEAS: { title: Key; art: string; start: string; end: string }[] = [
   { title: 'Taco night', art: 'dinner', start: '18:00', end: '21:00' },
   { title: 'Game night', art: 'games', start: '19:00', end: '22:00' },
   { title: 'Movie night', art: 'movie', start: '19:00', end: '22:00' },

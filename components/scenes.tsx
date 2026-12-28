@@ -1,3 +1,5 @@
+import type { Key } from '@/lib/i18n';
+import { getT } from '@/lib/lang';
 import { garland, sceneOf } from './art';
 import { DO, skyOf, street, type TimeOfDay } from './pictures';
 
@@ -46,17 +48,18 @@ const steps = [
   { pic: 'free', bg: 'bg-sun text-ink', title: 'Say you’re free', text: 'One tap tells your people you’re up for something, or that they can come to your place.' },
   { pic: 'plan', bg: 'bg-[#5a2ca0] text-white', title: 'Make a plan', text: 'Pick a day and send an illustrated invitation. Everyone answers with one tap.' },
   { pic: 'photos', bg: 'bg-[#0b7f86] text-white', title: 'Keep the memories', text: 'Everyone’s photos from that day end up in one album.' },
-] as const;
+] as const satisfies { pic: string; bg: string; title: Key; text: Key }[];
 
-export function HowItWorks() {
+export async function HowItWorks() {
+  const t = await getT();
   return (
     <ol className="flex flex-col gap-3">
       {steps.map((s) => (
         <li key={s.title} className={`grid grid-cols-[116px_minmax(0,1fr)] items-center gap-4 rounded-2xl p-4 ${s.bg}`}>
           <Picture name={s.pic} className="w-full" />
           <div>
-            <h3 className="text-[20px] leading-tight font-extrabold">{s.title}</h3>
-            <p className="mt-1 text-[16px]">{s.text}</p>
+            <h3 className="text-[20px] leading-tight font-extrabold">{t(s.title)}</h3>
+            <p className="mt-1 text-[16px]">{t(s.text)}</p>
           </div>
         </li>
       ))}

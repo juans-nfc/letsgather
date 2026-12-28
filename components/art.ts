@@ -1,5 +1,7 @@
+import type { Key } from '@/lib/i18n';
+
 /** The illustrated invitations. Every string here is ours; nothing a person types ever goes into the SVG. */
-type Scene = { label: string; sky: string; ground: string; deep: string; svg: string };
+type Scene = { label: Key; sky: string; ground: string; deep: string; svg: string };
 
 const flame = `
 <ellipse cx="195" cy="222" rx="112" ry="17" fill="#000" opacity=".28"/>

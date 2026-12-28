@@ -3,6 +3,8 @@ import '@fontsource-variable/archivo';
 import '@fontsource-variable/outfit';
 import './globals.css';
 import { APP_URL } from '@/lib/env';
+import { getLang } from '@/lib/lang';
+import { LangProvider } from '@/components/lang';
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
@@ -17,10 +19,11 @@ export const viewport: Viewport = { themeColor: '#1f3fd1', width: 'device-width'
 // Every page depends on who is asking, so nothing is built ahead of time.
 export const dynamic = 'force-dynamic';
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang={lang}>
+      <body><LangProvider lang={lang}>{children}</LangProvider></body>
     </html>
   );
 }
